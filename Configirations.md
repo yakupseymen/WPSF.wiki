@@ -211,6 +211,8 @@ $field_one =  $options['field_one']; // print this if you want
 
 ## Taxonomy Fields
 
+### Example
+
 ```php
 if ( class_exists( 'WPSF' ) ) {
  // Create Taxonomy custom fields for Post Tags
@@ -232,4 +234,21 @@ if ( class_exists( 'WPSF' ) ) {
         ],
     ] );
 }
+```
+
+### Get an option value
+
+```php
+// Get the current term/tag ID
+$term_id = 25; // Replace this with the actual term/tag ID
+
+// Get the field data for 'text_field'
+$text_field_value = get_term_meta($term_id, 'text_field', true);
+
+// Get the field data for 'checkbox_1'
+$checkbox_value = get_term_meta($term_id, 'checkbox_1', true);
+
+// Get the field data for 'media' (assuming it's an attachment ID)
+$media_id = get_term_meta($term_id, 'media', true);
+$media_url = wp_get_attachment_url($media_id);
 ```
